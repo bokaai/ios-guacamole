@@ -1,0 +1,9 @@
+name: probe2
+on: workflow_dispatch
+jobs:
+  build:
+    runs-on: macos-26
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - run: uname -a; xcodebuild -version
