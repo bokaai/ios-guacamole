@@ -1,0 +1,10 @@
+name: probe3
+on: workflow_dispatch
+jobs:
+  m:
+    runs-on: macos-26-intel
+    steps:
+      - run: |
+          for t in jq gum bash cmake ninja xcodes; do printf "%s: %s\n" "$t" "$(command -v $t || echo MISSING)"; done
+          bash --version | head -1
+          jq --version 2>&1
